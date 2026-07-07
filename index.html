@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for You 💕</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffe4e1; /* Pastel Rose Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Card Container */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.6);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 3px solid #ffb6c1;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        /* Cute Typography */
+        h1 {
+            color: #ff69b4; /* Hot Pink */
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons Styling */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            height: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff1493;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #666;
+            position: absolute; /* Needed for the runaway effect */
+            transition: all 0.2s ease;
+        }
+
+        /* Birthday Page Styles (Hidden by default) */
+        .hidden {
+            display: none;
+        }
+
+        .photo-container {
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid #ffb6c1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hearts {
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: The Question -->
+    <div class="card" id="questionPage">
+        <div class="hearts">💝</div>
+        <h1>Do you love me?</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="showBirthdayPage()">Yes!</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: The Birthday Surprise -->
+    <div class="card hidden" id="birthdayPage">
+        <div class="hearts">🎉 🎂 💕</div>
+        <h1>Happy Birthday my beautiful baby! i wish you all the best in life and success you are my sweel little girl and you will always be!!</h1>
+        
+        <!-- Replace 'our-photo.jpg' with your actual image file name -->
+        <div class="photo-container">
+            <img src="us.jpg" alt="Us Together">
+        </div>
+    </div>
+
+    <script>
+        // Function to make the "No" button run away
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Get window dimensions, leaving a margin so it doesn't go off-screen
+            const padding = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            // Generate random positions
+            // Adding a minimum offset so it actually jumps away from the center
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            // Teleport the button directly to the body context so it can move anywhere
+            document.body.appendChild(noBtn);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Function to switch pages when "Yes" is clicked
+        function showBirthdayPage() {
+            document.getElementById('questionPage').classList.add('hidden');
+            document.getElementById('birthdayPage').classList.remove('hidden');
+            
+            // Optional: Bring the "No" button back inside or delete it entirely
+            const noBtn = document.getElementById('noBtn');
+            if(noBtn) noBtn.remove();
+        }
+    </script>
+</body>
+</html>
